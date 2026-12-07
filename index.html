@@ -50,7 +50,7 @@
       { "@type": "CollegeOrUniversity", "name": "Tashkent State Dental Institute" }
     ],
     "knowsAbout": ["Odontogenic osteomyelitis", "Odontogenic phlegmons", "Maxillofacial surgery", "Sorption-application therapy", "Kinesiotaping"],
-    "sameAs": ["https://www.facebook.com/share/1BqZWPzV9R/", "https://t.me/drjuraev"]
+    "sameAs": ["https://www.facebook.com/share/1BqZWPzV9R/", "https://t.me/drjuraev", "https://scholar.google.com/citations?user=DeA56EwAAAAJ"]
   }
   </script>
 
@@ -61,7 +61,7 @@
 
   <link rel="preload" as="image" href="assets/portrait-cutout.webp" type="image/webp">
   <!-- ?v=N: bump after editing CSS/JS so browsers fetch the new files -->
-  <link rel="stylesheet" href="css/styles.css?v=29">
+  <link rel="stylesheet" href="css/styles.css?v=31">
 
   <!-- Apply saved theme before paint (avoids a flash of the wrong theme) -->
   <script>
@@ -289,8 +289,11 @@
           </div>
           <a class="btn btn--ghost btn--sm" id="pdfBtn" href="#"></a>
         </header>
+        <!-- Google Scholar metrics (from SITE.scholar) -->
+        <div class="scholar reveal" id="scholarBox"></div>
         <div class="pubs-bar reveal">
           <div class="filters" role="tablist" id="pubFilters"></div>
+          <div class="pub-sort" id="pubSort" role="group"></div>
           <div class="carousel-ctrl">
             <span class="carousel-count" id="pubCount" aria-live="polite"></span>
             <button class="round-btn" type="button" id="pubPrev" data-i18n-aria="prev">
@@ -382,7 +385,7 @@
   <!-- Custom cursor: the dot is the pointer, the ring follows it -->
   <div class="cursor" aria-hidden="true"><span class="cursor__ring"></span><span class="cursor__dot"></span></div>
 
-  <script src="js/content.js?v=30"></script>
-  <script src="js/main.js?v=29"></script>
+  <script src="js/content.js?v=32"></script>
+  <script src="js/main.js?v=32"></script>
 </body>
 </html>

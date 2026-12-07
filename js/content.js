@@ -62,6 +62,7 @@ window.SITE = {
     facebook: "https://www.facebook.com/share/1BqZWPzV9R/",
     telegram: "drjuraev", // username without @ — leave "" to hide
     instagram: "dr_juraev_", // username without @ — leave "" to hide
+    scholar: true, // show the Google Scholar card (link comes from `scholar.url`)
     email: "", // e.g. "name@example.com" — leave "" to hide
   },
 
@@ -69,6 +70,16 @@ window.SITE = {
      Put the PDF into assets/ and write its path here, e.g. "assets/publications.pdf".
      While empty, the button is shown as "coming soon". */
   publicationsPdf: "",
+
+  /* Google Scholar profile — a snapshot (Scholar has no public API and
+     blocks automated reads). To refresh: copy the numbers from the profile. */
+  scholar: {
+    url: "https://scholar.google.com/citations?user=DeA56EwAAAAJ&hl=ru",
+    user: "DeA56EwAAAAJ",
+    updated: { uz: "7-dekabr 2026", ru: "7 декабря 2026", en: "7 December 2026" },
+    citations: 87, citationsSince: 84, hIndex: 6, hIndexSince: 6, i10: 3, i10Since: 3, since: 2021,
+    perYear: [[2021, 9], [2022, 5], [2023, 29], [2024, 1], [2025, 4], [2026, 36]],
+  },
 
   /* ------------------------------------------------------------------ */
   /* Interface labels                                                   */
@@ -116,7 +127,8 @@ window.SITE = {
       filters: { all: "Barchasi", article: "Maqolalar", thesis: "Tezislar", talk: "Ma’ruzalar" },
       types: { article: "Maqola", thesis: "Tezis", talk: "Ma’ruza" },
       coauthors: "Hammualliflar",
-      details: { more: "Batafsil", venue: "Jurnal / tadbir", where: "Joy va sana", pages: "Sahifalar", ids: "Identifikatorlar", authors: "Mualliflar", country: "Mamlakat", close: "Yopish", doi: "Maqolani ochish (DOI)", site: "Jurnal sayti" },
+      scholar: { title: "Google Scholar", updated: "Ma’lumotlar sanasi", citations: "Iqtiboslar", since: "{y}-yildan", hIndex: "h-indeks", i10: "i10-indeks", perYear: "Yillar bo‘yicha iqtiboslar", profile: "Google Scholar profili", sortNew: "Yangi", sortCited: "Ko‘p iqtibosli", cited: "iqtibos", count: "ta iqtibos" },
+      details: { scholar: "Google Scholar’da ochish", cites: "Iqtiboslar (Google Scholar)", more: "Batafsil", venue: "Jurnal / tadbir", where: "Joy va sana", pages: "Sahifalar", ids: "Identifikatorlar", authors: "Mualliflar", country: "Mamlakat", close: "Yopish", doi: "Maqolani ochish (DOI)", site: "Jurnal sayti" },
       pages: "b.",
       prev: "Oldingi",
       next: "Keyingi",
@@ -128,8 +140,8 @@ window.SITE = {
       affiliations: "Tashkilotlar",
       contactEyebrow: "Aloqa",
       contactTitle: "Aloqa ma’lumotlari",
-      contactLabels: { phone: "Telefon", telegram: "Telegram", facebook: "Facebook", instagram: "Instagram", email: "Elektron pochta" },
-      contactActions: { phone: "Qo‘ng‘iroq qilish", telegram: "Yozish", facebook: "Sahifani ochish", instagram: "Profilni ochish", email: "Xat yozish" },
+      contactLabels: { scholar: "Google Scholar", phone: "Telefon", telegram: "Telegram", facebook: "Facebook", instagram: "Instagram", email: "Elektron pochta" },
+      contactActions: { scholar: "Profilni ochish", phone: "Qo‘ng‘iroq qilish", telegram: "Yozish", facebook: "Sahifani ochish", instagram: "Profilni ochish", email: "Xat yozish" },
       footerRights: "Barcha huquqlar himoyalangan.",
     },
     ru: {
@@ -175,7 +187,8 @@ window.SITE = {
       filters: { all: "Все", article: "Статьи", thesis: "Тезисы", talk: "Доклады" },
       types: { article: "Статья", thesis: "Тезисы", talk: "Доклад" },
       coauthors: "Соавторы",
-      details: { more: "Подробнее", venue: "Журнал / мероприятие", where: "Место и дата", pages: "Страницы", ids: "Идентификаторы", authors: "Авторы", country: "Страна", close: "Закрыть", doi: "Открыть статью (DOI)", site: "Сайт журнала" },
+      scholar: { title: "Google Scholar", updated: "Данные на", citations: "Цитирования", since: "с {y} г.", hIndex: "h-индекс", i10: "i10-индекс", perYear: "Цитирования по годам", profile: "Профиль в Google Scholar", sortNew: "Новые", sortCited: "Самые цитируемые", cited: "цит.", count: "цитирований" },
+      details: { scholar: "Открыть в Google Scholar", cites: "Цитирования (Google Scholar)", more: "Подробнее", venue: "Журнал / мероприятие", where: "Место и дата", pages: "Страницы", ids: "Идентификаторы", authors: "Авторы", country: "Страна", close: "Закрыть", doi: "Открыть статью (DOI)", site: "Сайт журнала" },
       pages: "с.",
       prev: "Назад",
       next: "Вперёд",
@@ -187,8 +200,8 @@ window.SITE = {
       affiliations: "Организации",
       contactEyebrow: "Контакты",
       contactTitle: "Связь со мной",
-      contactLabels: { phone: "Телефон", telegram: "Telegram", facebook: "Facebook", instagram: "Instagram", email: "Эл. почта" },
-      contactActions: { phone: "Позвонить", telegram: "Написать", facebook: "Открыть страницу", instagram: "Открыть профиль", email: "Написать письмо" },
+      contactLabels: { scholar: "Google Scholar", phone: "Телефон", telegram: "Telegram", facebook: "Facebook", instagram: "Instagram", email: "Эл. почта" },
+      contactActions: { scholar: "Открыть профиль", phone: "Позвонить", telegram: "Написать", facebook: "Открыть страницу", instagram: "Открыть профиль", email: "Написать письмо" },
       footerRights: "Все права защищены.",
     },
     en: {
@@ -234,7 +247,8 @@ window.SITE = {
       filters: { all: "All", article: "Articles", thesis: "Theses", talk: "Conference talks" },
       types: { article: "Article", thesis: "Thesis", talk: "Talk" },
       coauthors: "Co-authors",
-      details: { more: "Details", venue: "Journal / event", where: "Place & date", pages: "Pages", ids: "Identifiers", authors: "Authors", country: "Country", close: "Close", doi: "Open article (DOI)", site: "Journal website" },
+      scholar: { title: "Google Scholar", updated: "Data as of", citations: "Citations", since: "since {y}", hIndex: "h-index", i10: "i10-index", perYear: "Citations per year", profile: "Google Scholar profile", sortNew: "Newest", sortCited: "Most cited", cited: "cited", count: "citations" },
+      details: { scholar: "Open in Google Scholar", cites: "Citations (Google Scholar)", more: "Details", venue: "Journal / event", where: "Place & date", pages: "Pages", ids: "Identifiers", authors: "Authors", country: "Country", close: "Close", doi: "Open article (DOI)", site: "Journal website" },
       pages: "pp.",
       prev: "Previous",
       next: "Next",
@@ -246,8 +260,8 @@ window.SITE = {
       affiliations: "Affiliations",
       contactEyebrow: "Contact",
       contactTitle: "Get in touch",
-      contactLabels: { phone: "Phone", telegram: "Telegram", facebook: "Facebook", instagram: "Instagram", email: "Email" },
-      contactActions: { phone: "Call", telegram: "Send a message", facebook: "Open page", instagram: "Open profile", email: "Write an email" },
+      contactLabels: { scholar: "Google Scholar", phone: "Phone", telegram: "Telegram", facebook: "Facebook", instagram: "Instagram", email: "Email" },
+      contactActions: { scholar: "Open profile", phone: "Call", telegram: "Send a message", facebook: "Open page", instagram: "Open profile", email: "Write an email" },
       footerRights: "All rights reserved.",
     },
   },
@@ -412,6 +426,7 @@ window.SITE = {
     {
       type: "article", year: 2026, country: "uz",
       title: { uz: "Mahalliy tarqalgan og‘iz va og‘iz-halqum saratonida klinik-immunologik tekshiruvlar", ru: "Клинико-иммунологические исследования при местнораспространённом раке полости рта и ротоглотки", en: "Clinical and immunological studies in locally advanced oral and oropharyngeal cancer" },
+      scholar: "dhFuZR0502QC", cites: 0,
       venue: { uz: "Integrativ stomatologiya va yuz-jag‘ jarrohligi, 5-jild, 2(14)-son", ru: "Интегративная стоматология и челюстно-лицевая хирургия, т. 5, вып. 2(14)", en: "Integrative Dentistry and Maxillofacial Surgery, Vol. 5, Issue 2(14)" },
       pages: "159–164", doi: "10.57231/j.idmfs.2026.5.2.021",
       coauthors: "Ganiev A.A., Ganiev A.K.",
@@ -419,6 +434,7 @@ window.SITE = {
     {
       type: "article", year: 2026, country: "uz",
       title: { uz: "Pastki jag‘ning saraton oldi va saraton kasalliklarini kompleks davolash va tashxislashni epidemiologiya va molekulyar-genetik tadqiqotlar asosida takomillashtirish (sharh maqola)", ru: "Усовершенствование комплексного лечения и диагностики предраковых и раковых заболеваний нижней челюсти с изучением эпидемиологии и молекулярно-генетических исследований (обзорная статья)", en: "Improving comprehensive treatment and diagnosis of precancerous and cancerous diseases of the mandible through epidemiological and molecular-genetic research (review)" },
+      scholar: "mVmsd5A6BfQC", cites: 0,
       venue: { uz: "Integrativ stomatologiya va yuz-jag‘ jarrohligi, 5-jild, 1(13)-son", ru: "Интегративная стоматология и челюстно-лицевая хирургия, т. 5, вып. 1(13)", en: "Integrative Dentistry and Maxillofacial Surgery, Vol. 5, Issue 1(13)" },
       pages: "61–67", doi: "10.57231/j.idmfs.2026.5.1.008",
       coauthors: "Ganiev A.A., Khazratov A.I.",
@@ -426,6 +442,7 @@ window.SITE = {
     {
       type: "article", year: 2026, country: "uz",
       title: { uz: "Dental implantlarda turli abatmentlar yordamida turli ortopedik konstruksiyalarni qo‘llashni asoslash", ru: "Обоснование применения различных ортопедических конструкций на дентальных имплантатах с использованием различных абатментов", en: "Rationale for different prosthetic constructions on dental implants using various abutments" },
+      scholar: "9ZlFYXVOiuMC", cites: 0,
       venue: { uz: "Integrativ stomatologiya va yuz-jag‘ jarrohligi, 5-jild, 1(13)-son", ru: "Интегративная стоматология и челюстно-лицевая хирургия, т. 5, вып. 1(13)", en: "Integrative Dentistry and Maxillofacial Surgery, Vol. 5, Issue 1(13)" },
       pages: "83–86", doi: "10.57231/j.idmfs.2026.5.1.011",
       coauthors: "Qahramonov B.D., Shovkatov O.Sh.",
@@ -433,6 +450,7 @@ window.SITE = {
     {
       type: "article", year: 2026, country: "uz",
       title: { uz: "Yuz-jag‘ sohasining chegaralangan odontogen yiringli-yallig‘lanish kasalliklarini kompleks davolashni takomillashtirish (sharh maqola)", ru: "Совершенствование комплексного лечения ограниченных одонтогенных гнойно-воспалительных заболеваний челюстно-лицевой области (обзорная статья)", en: "Improving comprehensive treatment of localized odontogenic purulent-inflammatory diseases of the maxillofacial region (review)" },
+      scholar: "QIV2ME_5wuYC", cites: 0,
       venue: { uz: "Integrativ stomatologiya va yuz-jag‘ jarrohligi, 5-jild, 1(13)-son", ru: "Интегративная стоматология и челюстно-лицевая хирургия, т. 5, вып. 1(13)", en: "Integrative Dentistry and Maxillofacial Surgery, Vol. 5, Issue 1(13)" },
       pages: "105–109", doi: "10.57231/j.idmfs.2026.5.1.016",
       coauthors: "Fasikhiddinov R.K.",
@@ -442,6 +460,7 @@ window.SITE = {
     {
       type: "article", year: 2022, country: "ru",
       title: { uz: "Yiringli-yallig‘lanish jarayoniga mahalliy ta’sir etuvchi zamonaviy vositalar va ularni yuz-jag‘ jarrohligi hamda xirurgik stomatologiyada qo‘llash istiqbollari", ru: "Современные средства местного воздействия на течение гнойно-воспалительного процесса и перспективы их использования в челюстно-лицевой хирургии и хирургической стоматологии", en: "Modern local-action agents in the purulent-inflammatory process and prospects of their use in maxillofacial surgery and surgical dentistry" },
+      scholar: "Se3iqnhoufwC", cites: 2,
       venue: { uz: "«Rossiyskaya stomatologiya» jurnali", ru: "«Российская стоматология»", en: "Rossiyskaya Stomatologiya" },
       pages: "8–11",
       coauthors: "Ksembaev S.S., Nesterov E.E., Juraev B.N., Torgashova O.E., Khafizova L.N.",
@@ -449,6 +468,7 @@ window.SITE = {
     {
       type: "article", year: 2021, country: "uz",
       title: { uz: "Kinezioteyping va uni yuz-jag‘ sohasi yallig‘lanish kasalliklarida qo‘llash imkoniyati", ru: "Кинезиотейпирование и возможность его применения при воспалительных заболеваниях челюстно-лицевой области", en: "Kinesiotaping and its application in inflammatory diseases of the maxillofacial area" },
+      scholar: "_FxGoFyzp5QC", cites: 9,
       venue: { uz: "Medicina and Innovations, 1-son", ru: "Medicina and Innovations, № 1", en: "Medicina and Innovations, No. 1" }, pages: "61–67",
       coauthors: "Ksembaev S.S., Khalmatova M.A., Juraev B.N.",
     },
@@ -461,12 +481,14 @@ window.SITE = {
     {
       type: "article", year: 2022, country: "uz",
       title: { uz: "Yiringli-yallig‘lanish jarayoniga mahalliy ta’sir qiluvchi zamonaviy vositalar va ularni yuz-jag‘ jarrohligi hamda xirurgik stomatologiyada qo‘llash istiqbollari", ru: "Современные местновоздействующие средства на течение гнойно-воспалительного процесса и перспективы их использования в челюстно-лицевой хирургии и хирургической стоматологии", en: "Modern locally acting agents in the purulent-inflammatory process and prospects of their use in maxillofacial surgery and surgical dentistry" },
+      scholar: "0EnyYjriUFMC", cites: 0,
       venue: { uz: "Med Union, 1-jild, 1-son", ru: "Med Union, т. 1, № 1", en: "Med Union, Vol. 1, No. 1" }, pages: "44–48", ids: "E-ISSN 2181-3183",
       coauthors: "Ksembaev S.S., Khalmatova M.A., Juraev B.N.",
     },
     {
       type: "article", year: 2023, country: "ru",
       title: { uz: "Odontogen flegmonali bemorlarning tibbiy-statistik tavsifi (O‘zbekiston Respublikasi ma’lumotlari asosida)", ru: "Медико-статистическая характеристика пациентов с одонтогенными флегмонами (по материалам Республики Узбекистан)", en: "Medical-statistical characteristics of patients with odontogenic phlegmons (based on data from the Republic of Uzbekistan)" },
+      scholar: "MXK_kJrjxJIC", cites: 9,
       venue: { uz: "«Meditsinskiy vestnik Yevrazii», 1-son", ru: "Медицинский вестник Евразии, № 1", en: "Medical Bulletin of Eurasia, No. 1" },
       pages: "47–53", ids: "ISSN 2413-4864",
       coauthors: "Ksembaev S.S., Khalmatova M.A., Salakhov A.K., Juraev B.N.",
@@ -482,6 +504,7 @@ window.SITE = {
     {
       type: "thesis", year: 2023, country: "uz",
       title: { uz: "Odontogen flegmonalar: ularning tuzilishiga ilmiy qarashlar", ru: "Одонтогенные флегмоны, научные взгляды на их строение", en: "Odontogenic phlegmons: scientific views on their structure" },
+      scholar: "7PzlFSSx8tAC", cites: 3,
       venue: { uz: "«Yuz-jag‘ jarrohligida istiqbollar va innovatsiyalar. Yosh olimlar yechimlari» xalqaro ilmiy-amaliy konferensiyasi", ru: "Международная научно-практическая конференция «Перспективы и инновации в челюстно-лицевой хирургии. Решения молодых учёных»", en: "International conference “Prospects and innovations in maxillofacial surgery. Solutions of young scientists”" },
       place: { uz: "Toshkent", ru: "Ташкент", en: "Tashkent" }, date: { uz: "10-fevral", ru: "10 февраля", en: "10 Feb" },
       coauthors: "Mukhamedova Sh.Yu., Juraev B.N., Kholmurodov J.R.",
@@ -496,6 +519,7 @@ window.SITE = {
     {
       type: "thesis", year: 2023, country: "ru",
       title: { uz: "Paxta sellyulozasidan olingan «Celoform» va «Celoform-neo» sorbentlarining klinik samaradorligini fizik-kimyoviy ko‘rsatkichlar asosida qiyosiy baholash", ru: "Сравнительная оценка клинической эффективности сорбентов из хлопковой целлюлозы «Целоформ» и «Целоформ-нео» на основании анализа физико-химических параметров", en: "Comparative assessment of the clinical effectiveness of cotton-cellulose sorbents “Celoform” and “Celoform-neo” based on physico-chemical parameters" },
+      scholar: "4DMP91E08xMC", cites: 0,
       venue: { uz: "Xalqaro ishtirokdagi XV Butunrossiya ilmiy-amaliy konferensiyasi", ru: "XV Всероссийская научно-практическая конференция с международным участием", en: "XV All-Russian conference with international participation" },
       place: { uz: "Qozon", ru: "Казань", en: "Kazan" }, date: { uz: "16–17-mart", ru: "16–17 марта", en: "16–17 Mar" },
       coauthors: "Yamaleeva E.S., Mansurov M.N., Juraev B.N., Ksembaev S.S., Musin I.N., Torgashova O.E.",
@@ -531,6 +555,59 @@ window.SITE = {
       title: { uz: "O‘tkir odontogen yallig‘lanish kasalliklari bo‘lgan bemorlarni davolashda «Celloform-neo» sorbenti va tish-jag‘ trenajyorining samaradorligi", ru: "Эффективность сорбента «Целлоформ-нео» и зубочелюстного тренажёра в лечении пациентов с острыми одонтогенными воспалительными заболеваниями", en: "Efficiency of the sorbent “Celloform-neo” and dentition simulator in the treatment of patients with acute odontogenic inflammatory diseases" },
       venue: "Trends in Modern Dentistry and Maxillofacial Surgery",
       place: { uz: "Toshkent", ru: "Ташкент", en: "Tashkent" }, date: { uz: "3-oktabr", ru: "3 октября", en: "3 Oct" },
+    },
+    // ---- Added from Google Scholar (snapshot 7 Dec 2026) ----
+    {
+      type: "article", year: 2026, country: "uz", scholar: "Wp0gIr-vW9MC", cites: 0,
+      title: { uz: "Pastki jag‘ yaxshi sifatli o‘smalarida residiv chastotasi va uning klinik-rentgenologik belgilari bilan bog‘liqligi", ru: "Частота рецидивов доброкачественных опухолей нижней челюсти и её связь с клинико-рентгенологическими признаками", en: "Recurrence rate of benign mandibular tumours and its association with clinical and radiological features" },
+      venue: { uz: "Tibbiyot ta’limi va innovatsiyalari, 2(11)-son", ru: "Tibbiyot ta’limi va innovatsiyalari, № 2(11)", en: "Tibbiyot ta’limi va innovatsiyalari, No. 2(11)" }, pages: "155–161",
+      coauthors: "Jo‘rayev B., Xazratov A.",
+    },
+    {
+      type: "article", year: 2024, scholar: "L8Ckcad2t8MC", cites: 0,
+      title: { uz: "Yiringli kasalliklarda yuz-jag‘ jarrohligi klinikasida sorbsion-applikatsion terapiyaning samaradorligi", ru: "Эффективность сорбционно-аппликационной терапии в клинике челюстно-лицевой хирургии при гнойных заболеваниях", en: "Effectiveness of sorption-application therapy in the clinic of maxillofacial surgery for purulent diseases" },
+      venue: { uz: "American Journal of Medicine and Medical Sciences, 14-jild, 2-son", ru: "American Journal of Medicine and Medical Sciences, т. 14, № 2", en: "American Journal of Medicine and Medical Sciences, Vol. 14, No. 2" }, pages: "365–368",
+      coauthors: "Juraev B.N., Khalmatova M.A., Ksembaev S.S.",
+    },
+    {
+      type: "article", year: 2021, scholar: "UebtZRa9Y70C", cites: 19,
+      title: { uz: "Yuzdagi operatsiyadan keyingi chandiqlarni davolash va oldini olish: zamonaviy yondashuv", ru: "Лечение и профилактика послеоперационных рубцов лица на современном этапе", en: "Treatment and prevention of postoperative facial scars at the present stage" },
+      venue: { uz: "Library, 21-jild, 1-son", ru: "Library, т. 21, № 1", en: "Library, Vol. 21, No. 1" }, pages: "48–53",
+      coauthors: "Yusupova D., Khalilov A., Juraev B., Mukhamedova Sh.",
+    },
+    {
+      type: "article", year: 2021, scholar: "hqOjcs7Dif8C", cites: 18,
+      title: { uz: "Yuz-jag‘ sohasidagi operatsiyalardan keyingi gipertrofik chandiqlarni davolashda natriy suksinat asosidagi preparat (Hyalual) qo‘llanilishi", ru: "Применение препарата на основе сукцината натрия (Hyalual) для лечения гипертрофических рубцов после оперативных вмешательств в челюстно-лицевой области", en: "Use of a sodium succinate-based drug (Hyalual) for hypertrophic scars after maxillofacial surgery" },
+      venue: { uz: "Library, 21-jild, 1-son", ru: "Library, т. 21, № 1", en: "Library, Vol. 21, No. 1" }, pages: "490–493",
+      coauthors: "Yusupova D., Juraev B.",
+    },
+    {
+      type: "article", year: 2021, scholar: "eQOLeE2rZwMC", cites: 0,
+      title: { uz: "Yuzdagi operatsiyadan keyingi chandiqlar bitishi jarayonida gemostaz ko‘rsatkichlarining o‘zgarishi", ru: "Изменения показателей гемостаза в процессе заживления послеоперационных рубцов лица", en: "Changes of hemostatic bed parameters in the healing process of postoperative facial scars" },
+      venue: { uz: "Central Asian Journal of Medical and Natural Sciences, 2-jild, 6-son", ru: "Central Asian Journal of Medical and Natural Sciences, т. 2, № 6", en: "Central Asian Journal of Medical and Natural Sciences, Vol. 2, No. 6" }, pages: "477–483",
+    },
+    {
+      type: "article", year: 2019, scholar: "YsMSGLbcyi4C", cites: 0,
+      title: { uz: "Og‘iz-halqum sohasining mahalliy tarqalgan o‘smalarida rekonstruktiv-tiklovchi operatsiyalar", ru: "Реконструктивно-восстановительные операции при местнораспространённых опухолях ротоглоточной зоны", en: "Reconstructive-restorative surgery for locally advanced tumours of the oropharyngeal zone" },
+      venue: { uz: "European Journal of Pharmaceutical and Medical Research, 6-jild, 6-son", ru: "European Journal of Pharmaceutical and Medical Research, т. 6, № 6", en: "European Journal of Pharmaceutical and Medical Research, Vol. 6, No. 6" }, pages: "47–52",
+      coauthors: "Ganiev A.A., Abdikhakimov A.N., Egamberdiev S.K. et al.",
+    },
+    {
+      type: "article", year: 2013, country: "uz", scholar: "ufrVoPGSRksC", cites: 0,
+      title: { uz: "Giperparatireoid osteodistrofiyada pastki jag‘dagi o‘zgarishlar", ru: "Изменения в нижней челюсти при гиперпаратиреоидной остеодистрофии", en: "Changes in the mandible in hyperparathyroid osteodystrophy" },
+      venue: { uz: "«Yangi kun tibbiyotda»", ru: "«Новый день в медицине»", en: "New Day in Medicine" }, pages: "16–18",
+      coauthors: "Navruzova L.Kh., Boltaeva M.M., Suyunova M.Kh., Juraev B.N.",
+    },
+    {
+      type: "thesis", year: 2014, scholar: "9yKSN-GCB0IC", cites: 0,
+      title: { uz: "Ibn Sinoning asosiy tibbiy asarlari", ru: "Основные медицинские произведения Ибн Сины", en: "The main medical works of Ibn Sina (Avicenna)" },
+      venue: { uz: "«Arxivlar, kutubxonalar va muzeylar to‘plamlarida tibbiyot tarixi»", ru: "«История медицины в собраниях архивов, библиотек и музеев»", en: "“History of medicine in the collections of archives, libraries and museums”" }, pages: "186–188",
+    },
+    {
+      type: "thesis", year: 2013, country: "ru", scholar: "u5HHmVD_uO8C", cites: 2,
+      title: { uz: "Atrof-muhit ifloslanishi ta’sirida tishlarning shakllanishi va holati", ru: "Формирование и состояние зубов под влиянием загрязнений внешней среды", en: "Formation and condition of teeth under the influence of environmental pollution" },
+      venue: { uz: "Markaziy Federal okrug ilmiy-amaliy konferensiyasi materiallari", ru: "Материалы научно-практической конференции Центрального федерального округа", en: "Proceedings of the scientific-practical conference of the Central Federal District" },
+      coauthors: "Taylakova D.I., Aripova O.S., Juraev B.N.",
     },
   ],
 

@@ -80,6 +80,7 @@
     tumor: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>',
     recon: '<svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg>',
     plastic: '<svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>',
+    quote: '<svg viewBox="0 0 24 24"><path d="M7 7h4v4c0 3-1.5 5-4 6M14 7h4v4c0 3-1.5 5-4 6"/></svg>',
     arrowR: '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
     arrow: '<svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>',
     chev: '<svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>',
@@ -110,7 +111,9 @@
     renderCases();
     renderTimeline();
     renderResearch();
+    renderScholar();
     renderPubFilters();
+    renderPubSort();
     renderPubs();
     renderEducation();
     renderContacts();
@@ -375,6 +378,19 @@
     });
     $$(".case-dot").forEach((d, i) => d.classList.toggle("is-active", i === caseIdx));
     $(".case-count").textContent = `${String(caseIdx + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
+  }
+
+  function initPubSort() {
+    $("#pubSort").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-sort]");
+      if (!b || b.dataset.sort === pubSort) return;
+      pubSort = b.dataset.sort;
+      renderPubSort();
+      renderPubs();
+      bindLive();
+      scroller.scrollLeft = 0;
+      updateCarousel();
+    });
   }
 
   function initCases() {
@@ -645,11 +661,45 @@
     ).join("");
   }
 
+  /* ---------------- Google Scholar block ---------------- */
+  let pubSort = "new"; // "new" | "cited"
+  const scholarUrl = (id) => `https://scholar.google.com/citations?view_op=view_citation&hl=${lang === "en" ? "en" : "ru"}&user=${SITE.scholar.user}&citation_for_view=${SITE.scholar.user}:${id}`;
+
+  function renderScholar() {
+    const s = SITE.scholar;
+    if (!s) return;
+    const max = Math.max(...s.perYear.map(([, n]) => n), 1);
+    const since = ui("scholar.since").replace("{y}", s.since);
+    const stat = (n, label, sub) => `<div class="scholar__stat"><b>${n}</b><span>${esc(label)}</span><small>${esc(since)}: ${sub}</small></div>`;
+    $("#scholarBox").innerHTML = `
+      <div class="scholar__head">
+        <span class="scholar__logo" aria-hidden="true">${ICON.cap}</span>
+        <div><b>${esc(ui("scholar.title"))}</b><span>${esc(ui("scholar.updated"))}: ${esc(t(s.updated))}</span></div>
+        <a class="btn btn--outline btn--sm scholar__btn" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(ui("scholar.profile"))}${ICON.arrow}</a>
+      </div>
+      <div class="scholar__stats">
+        ${stat(s.citations, ui("scholar.citations"), s.citationsSince)}
+        ${stat(s.hIndex, ui("scholar.hIndex"), s.hIndexSince)}
+        ${stat(s.i10, ui("scholar.i10"), s.i10Since)}
+      </div>
+      <figure class="scholar__chart">
+        <figcaption>${esc(ui("scholar.perYear"))}</figcaption>
+        <div class="scholar__bars" role="img" aria-label="${esc(ui("scholar.perYear"))}: ${s.perYear.map(([y, n]) => `${y} — ${n}`).join(", ")}">
+          ${s.perYear.map(([y, n]) => `<div class="scholar__bar"><span class="scholar__val">${n}</span><i style="--h:${Math.max(4, (n / max) * 100)}%"></i><span class="scholar__yr">${y}</span></div>`).join("")}
+        </div>
+      </figure>`;
+  }
+
+  function renderPubSort() {
+    $("#pubSort").innerHTML = ["new", "cited"].map((k) =>
+      `<button type="button" data-sort="${k}" aria-pressed="${k === pubSort}">${esc(ui(k === "new" ? "scholar.sortNew" : "scholar.sortCited"))}</button>`).join("");
+  }
+
   function renderPubs() {
     const list = SITE.publications
       .map((p, i) => ({ ...p, _i: i }))
       .filter((p) => pubFilter === "all" || p.type === pubFilter)
-      .sort((a, b) => b.year - a.year || a._i - b._i);
+      .sort((a, b) => (pubSort === "cited" ? (b.cites || 0) - (a.cites || 0) : 0) || b.year - a.year || a._i - b._i);
 
     pubView = list;
     const ul = $("#pubList");
@@ -670,6 +720,7 @@
             <span class="pub__type" data-type="${p.type}">${esc(ui("types." + p.type))}</span>
             <span class="pub__year">${p.year}</span>
             ${country ? `<span class="pub__country">· ${esc(country)}</span>` : ""}
+            ${p.cites ? `<span class="pub__cites" title="Google Scholar">${ICON.quote}${p.cites} ${esc(ui("scholar.cited"))}</span>` : ""}
           </div>
           <h3 class="pub__title">${esc(t(p.title))}</h3>
           <p class="pub__venue">${esc(t(p.venue))}${where ? ` — ${esc(where)}` : ""}</p>
@@ -789,6 +840,7 @@
       c.telegram && { key: "telegram", href: `https://t.me/${c.telegram}`, value: "@" + c.telegram, ext: true },
       c.facebook && { key: "facebook", href: c.facebook, value: t(SITE.person.shortName), ext: true },
       c.instagram && { key: "instagram", href: `https://www.instagram.com/${c.instagram}/`, value: "@" + c.instagram, ext: true },
+      c.scholar && SITE.scholar && { key: "scholar", href: SITE.scholar.url, value: `${SITE.scholar.citations} ${ui("scholar.count")} · ${ui("scholar.hIndex")} ${SITE.scholar.hIndex}`, ext: true },
       c.email && { key: "email", href: `mailto:${c.email}`, value: c.email },
     ].filter(Boolean);
 
@@ -796,7 +848,7 @@
       .map(
         (k, i) => `<li class="reveal" style="--d:${i * 0.08}s">
           <a class="contact-card live" data-kind="${k.key}" href="${esc(k.href)}"${k.ext ? ' target="_blank" rel="noopener"' : ""}>
-            <span class="contact-card__ico" aria-hidden="true">${ICON[k.key === "email" ? "mail" : k.key]}</span>
+            <span class="contact-card__ico" aria-hidden="true">${ICON[k.key === "email" ? "mail" : k.key === "scholar" ? "cap" : k.key]}</span>
             <span class="contact-card__k">${esc(ui("contactLabels." + k.key))}</span>
             <span class="contact-card__v">${esc(k.value)}</span>
             <span class="contact-card__go">${esc(ui("contactActions." + k.key))}${ICON.arrow}</span>
@@ -833,6 +885,7 @@
       where && [ui("details.where"), esc(where)],
       country && [ui("details.country"), esc(country)],
       p.pages && [ui("details.pages"), esc(p.pages)],
+      p.scholar && [ui("details.cites"), `<b class="cites-big">${p.cites || 0}</b>`],
       (p.ids || p.doi) && [ui("details.ids"), [p.ids, p.doi && `DOI ${p.doi}`].filter(Boolean).map(esc).join("<br>")],
       [ui("details.authors"), `<span class="authors">${authorsOf(p)
         .map((a) => `<span class="author${/juraev/i.test(a) ? " author--me" : ""}">${esc(a)}</span>`)
@@ -841,6 +894,7 @@
     $("#pubModalFacts").innerHTML = rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join("");
 
     const actions = [];
+    if (p.scholar) actions.push(`<a class="btn btn--outline btn--sm" href="${esc(scholarUrl(p.scholar))}" target="_blank" rel="noopener">${ICON.cap}${esc(ui("details.scholar"))}${ICON.arrow}</a>`);
     if (p.doi) actions.push(`<a class="btn btn--gold btn--sm" href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">${esc(ui("details.doi"))}${ICON.arrow}</a>`);
     if (p.url) actions.push(`<a class="btn btn--outline btn--sm" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(ui("details.site"))}${ICON.arrow}</a>`);
     $("#pubModalActions").innerHTML = actions.join("");
@@ -1159,6 +1213,7 @@
   initLoader();
   initModal();
   initCases();
+  initPubSort();
   initCursor();
   initPortrait();
   render();
