@@ -76,6 +76,10 @@
     image: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>',
     check: '<svg viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10"/></svg>',
     bolt: '<svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
+    trauma: '<svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
+    tumor: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>',
+    recon: '<svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg>',
+    plastic: '<svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>',
     arrowR: '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
     arrow: '<svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>',
     chev: '<svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>',
@@ -101,6 +105,7 @@
     renderBadges();
     renderStats();
     renderAbout();
+    renderOperations();
     renderExpertise();
     renderCases();
     renderTimeline();
@@ -251,6 +256,19 @@
 
   function renderAbout() {
     $("#aboutBody").innerHTML = (SITE.about[lang] || []).map((p) => `<p>${rich(p)}</p>`).join("");
+  }
+
+  /* ---------------- Surgical directions ---------------- */
+  function renderOperations() {
+    $("#opsList").innerHTML = (SITE.operations || [])
+      .map(
+        (o, i) => `<li class="op live reveal" style="--d:${i * 0.07}s">
+          <span class="op__num" aria-hidden="true">0${i + 1}</span>
+          <span class="op__icon" aria-hidden="true">${ICON[o.icon] || ICON.cap}</span>
+          <h3 class="op__title">${esc(t(o.title))}</h3>
+        </li>`
+      )
+      .join("");
   }
 
   function renderExpertise() {
@@ -590,8 +608,16 @@
   function renderResearch() {
     const r = SITE.research;
     $("#researchBody").innerHTML = `
+      ${r.doctoral ? `<article class="research__doc live reveal">
+        <div class="research__doc-head">
+          <p class="research__label">${esc(ui("doctoralLabel"))}</p>
+          <span class="research__status">${esc(ui("inProgress"))}</span>
+        </div>
+        <h3 class="research__topic">${esc(q(t(r.doctoral.topic)))}</h3>
+        <p class="research__doc-meta">${ICON.cap}<span>${esc(t(r.doctoral.degree))}</span></p>
+      </article>` : ""}
       <article class="research__main live reveal">
-        <p class="research__label">${esc(ui("dissertation"))}</p>
+        <p class="research__label">${esc(ui("phdLabel"))}</p>
         <h3 class="research__topic">${esc(q(t(r.topic)))}</h3>
         <ul class="research__meta">
           <li>${ICON.cap}<span>${esc(t(r.degree))}</span></li>

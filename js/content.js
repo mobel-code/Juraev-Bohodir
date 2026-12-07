@@ -19,21 +19,21 @@ window.SITE = {
   /* ------------------------------------------------------------------ */
   person: {
     name: {
-      uz: "Joraev Baxodir Nurmahamadovich",
+      uz: "Juraev Baxodir Nurmaxamadovich",
       ru: "Жураев Баходир Нурмахамадович",
-      en: "Joraev Baxodir Nurmahamadovich",
+      en: "Juraev Baxodir Nurmaxamadovich",
     },
-    shortName: { uz: "Baxodir Joraev", ru: "Баходир Жураев", en: "Baxodir Joraev" },
+    shortName: { uz: "Baxodir Juraev", ru: "Баходир Жураев", en: "Baxodir Juraev" },
     initials: "BJ",
     photoAlt: {
-      uz: "Baxodir Joraevning portreti",
+      uz: "Baxodir Juraevning portreti",
       ru: "Портрет Баходира Жураева",
-      en: "Portrait of Baxodir Joraev",
+      en: "Portrait of Baxodir Juraev",
     },
     title: {
-      uz: "PhD · Og‘iz bo‘shlig‘i va yuz-jag‘ jarrohi",
-      ru: "PhD · Челюстно-лицевой хирург",
-      en: "PhD · Oral & Maxillofacial Surgeon",
+      uz: "PhD, dotsent · Og‘iz bo‘shlig‘i va yuz-jag‘ jarrohi",
+      ru: "PhD, доцент · Челюстно-лицевой хирург",
+      en: "PhD, Associate Professor · Oral & Maxillofacial Surgeon",
     },
     tagline: {
       uz: "Jarroh, tadqiqotchi va pedagog — odontogen infeksiyalar va yuz-jag‘ jarrohligida tashxis va davolashni takomillashtirish ustida ishlayman.",
@@ -41,12 +41,13 @@ window.SITE = {
       en: "Surgeon, researcher and educator — optimizing diagnosis and treatment of odontogenic infections and maxillofacial surgery.",
     },
     position: {
-      uz: "CAMU xalqaro universiteti «Og‘iz bo‘shlig‘i va yuz-jag‘ jarrohligi» kafedrasi mudiri",
+      uz: "CAMU xalqaro universiteti «Og‘iz bo‘shlig‘i va yuz-jag‘ xirurgiyasi» kafedrasi mudiri",
       ru: "Заведующий кафедрой «Хирургия полости рта и челюстно-лицевая хирургия», Международный университет CAMU",
       en: "Head of the Department of Oral and Maxillofacial Surgery, CAMU International University",
     },
     badges: [
       "PhD",
+      { uz: "Dotsent", ru: "Доцент", en: "Associate Professor" },
       { uz: "Oliy toifali shifokor", ru: "Врач высшей категории", en: "Highest-category physician" },
       { uz: "Kafedra mudiri", ru: "Заведующий кафедрой", en: "Head of Department" },
     ],
@@ -75,8 +76,8 @@ window.SITE = {
     uz: {
       langName: "O‘zbekcha",
       language: "Til",
-      metaTitle: "Baxodir Joraev — PhD, yuz-jag‘ jarrohi",
-      metaDescription: "PhD, oliy toifali shifokor, yuz-jag‘ jarrohi. CAMU xalqaro universiteti «Og‘iz bo‘shlig‘i va yuz-jag‘ jarrohligi» kafedrasi mudiri. Ilmiy ishlar, faoliyat va aloqa.",
+      metaTitle: "Baxodir Juraev — PhD, yuz-jag‘ jarrohi",
+      metaDescription: "PhD, oliy toifali shifokor, yuz-jag‘ jarrohi. CAMU xalqaro universiteti «Og‘iz bo‘shlig‘i va yuz-jag‘ xirurgiyasi» kafedrasi mudiri. Ilmiy ishlar, faoliyat va aloqa.",
       nav: { about: "Men haqimda", expertise: "Yo‘nalishlar", cases: "Amaliyot", career: "Faoliyat", research: "Tadqiqot", publications: "Ilmiy ishlar", contact: "Aloqa" },
       skip: "Asosiy mazmunga o‘tish",
       menu: "Menyu",
@@ -105,7 +106,9 @@ window.SITE = {
         problem: "Muammo", diagnosis: "Tashxis", complaints: "Shikoyatlar", patient: "Bemor", cause: "Sabab", instagram: "Instagram’da ko‘rish", treatment: "Davolash", result: "Natija", duration: "Davolash muddati",
         before: "Oldin", after: "Keyin", prevCase: "Oldingi holat", nextCase: "Keyingi holat", compare: "Oldin va keyin rasmlarini solishtirish", photoSoon: "Foto qo‘shiladi", sample: "Namuna",
       },
-      researchTitle: "PhD tadqiqoti",
+      ops: { eyebrow: "Jarrohlik", title: "Bajariladigan operatsiyalar", lead: "Operatsiyalar 5 ta yo‘nalishda bajariladi." },
+      doctoralLabel: "Doktorlik dissertatsiyasi mavzusi", inProgress: "Jarayonda", phdLabel: "PhD dissertatsiyasi mavzusi",
+      researchTitle: "Ilmiy tadqiqotlar",
       dissertation: "Dissertatsiya mavzusi",
       themesTitle: "Ilmiy yo‘nalishlar",
       pubsEyebrow: "Ilmiy ishlar",
@@ -162,7 +165,9 @@ window.SITE = {
         problem: "Проблема", diagnosis: "Диагноз", complaints: "Жалобы", patient: "Пациент", cause: "Причина", instagram: "Смотреть в Instagram", treatment: "Лечение", result: "Результат", duration: "Срок лечения",
         before: "До", after: "После", prevCase: "Предыдущий случай", nextCase: "Следующий случай", compare: "Сравнение фото до и после", photoSoon: "Фото будет добавлено", sample: "Пример",
       },
-      researchTitle: "Диссертационное исследование (PhD)",
+      ops: { eyebrow: "Хирургия", title: "Выполняемые операции", lead: "Операции выполняются по 5 направлениям." },
+      doctoralLabel: "Тема докторской диссертации", inProgress: "В работе", phdLabel: "Тема PhD-диссертации",
+      researchTitle: "Научные исследования",
       dissertation: "Тема диссертации",
       themesTitle: "Научные направления",
       pubsEyebrow: "Научные труды",
@@ -189,7 +194,7 @@ window.SITE = {
     en: {
       langName: "English",
       language: "Language",
-      metaTitle: "Baxodir Joraev — PhD, Oral & Maxillofacial Surgeon",
+      metaTitle: "Baxodir Juraev — PhD, Oral & Maxillofacial Surgeon",
       metaDescription: "PhD, highest-category physician and oral & maxillofacial surgeon. Head of the Department of Oral and Maxillofacial Surgery at CAMU International University. Publications, career and contacts.",
       nav: { about: "About", expertise: "Expertise", cases: "Practice", career: "Career", research: "Research", publications: "Papers", contact: "Contact" },
       skip: "Skip to content",
@@ -219,7 +224,9 @@ window.SITE = {
         problem: "Problem", diagnosis: "Diagnosis", complaints: "Complaints", patient: "Patient", cause: "Cause", instagram: "View on Instagram", treatment: "Treatment", result: "Result", duration: "Treatment time",
         before: "Before", after: "After", prevCase: "Previous case", nextCase: "Next case", compare: "Compare before and after photos", photoSoon: "Photo to be added", sample: "Sample",
       },
-      researchTitle: "PhD research",
+      ops: { eyebrow: "Surgery", title: "Surgical procedures", lead: "Operations are performed in 5 areas." },
+      doctoralLabel: "Doctoral dissertation topic", inProgress: "In progress", phdLabel: "PhD dissertation topic",
+      researchTitle: "Research",
       dissertation: "Dissertation topic",
       themesTitle: "Research themes",
       pubsEyebrow: "Papers",
@@ -251,7 +258,7 @@ window.SITE = {
       "Men **og‘iz bo‘shlig‘i va yuz-jag‘ jarrohi**, **oliy toifali shifokorman**. 2017-yilda Buxoro davlat tibbiyot institutini tamomlab, Toshkent davlat stomatologiya institutida magistraturada (2017–2020) tahsil oldim.",
       "**PhD tadqiqotim** flegmonalar bilan asoratlangan o‘tkir odontogen osteomiyelitni tashxislash va davolashga bag‘ishlangan.",
       "Kattalar yuz-jag‘ jarrohligi bo‘limida navbatchi shifokor sifatidagi klinik ish bilan bir qatorda assistent, katta o‘qituvchi va dotsent vazifasini bajaruvchi sifatida dars berdim, yoshlar ishlari bo‘yicha dekan o‘rinbosari lavozimida ishladim.",
-      "2026-yil sentabridan buyon **CAMU xalqaro universitetining «Og‘iz bo‘shlig‘i va yuz-jag‘ jarrohligi» kafedrasiga rahbarlik qilaman**.",
+      "2026-yil sentabridan buyon **CAMU xalqaro universitetining «Og‘iz bo‘shlig‘i va yuz-jag‘ xirurgiyasi» kafedrasiga rahbarlik qilaman**.",
     ],
     ru: [
       "Я **челюстно-лицевой хирург**, **врач высшей категории**. В 2017 году окончил Бухарский государственный медицинский институт, затем — магистратуру Ташкентского государственного стоматологического института (2017–2020).",
@@ -269,6 +276,16 @@ window.SITE = {
 
   /* ------------------------------------------------------------------ */
   /* icon: one of osteo | inflam | sorbent | rehab | stats | teach      */
+  /* Surgical directions (shown in their own section after "About").
+     icon: inflam | trauma | tumor | recon | plastic */
+  operations: [
+    { icon: "inflam", title: { uz: "Yuz-jag‘ sohasidagi yallig‘lanish kasalliklari", ru: "Воспалительные заболевания челюстно-лицевой области", en: "Inflammatory diseases of the maxillofacial region" } },
+    { icon: "trauma", title: { uz: "Yuz-jag‘ sohasi travmalari", ru: "Травмы челюстно-лицевой области", en: "Maxillofacial trauma" } },
+    { icon: "tumor", title: { uz: "Yuz-jag‘ sohasi o‘smalari va o‘smasimon hosilalari", ru: "Опухоли и опухолеподобные образования челюстно-лицевой области", en: "Tumours and tumour-like lesions of the maxillofacial region" } },
+    { icon: "recon", title: { uz: "Rekonstruktiv operatsiyalar", ru: "Реконструктивные операции", en: "Reconstructive surgery" } },
+    { icon: "plastic", title: { uz: "Plastik operatsiyalar", ru: "Пластические операции", en: "Plastic surgery" } },
+  ],
+
   expertise: [
     {
       icon: "osteo",
@@ -347,13 +364,22 @@ window.SITE = {
     },
     {
       start: { uz: "Sentabr 2026", ru: "Сентябрь 2026", en: "Sept 2026" }, end: null, current: true,
-      role: { uz: "«Og‘iz bo‘shlig‘i va yuz-jag‘ jarrohligi» kafedrasi mudiri", ru: "Заведующий кафедрой «Хирургия полости рта и челюстно-лицевая хирургия»", en: "Head of the Department of Oral and Maxillofacial Surgery" },
+      role: { uz: "«Og‘iz bo‘shlig‘i va yuz-jag‘ xirurgiyasi» kafedrasi mudiri", ru: "Заведующий кафедрой «Хирургия полости рта и челюстно-лицевая хирургия»", en: "Head of the Department of Oral and Maxillofacial Surgery" },
       org: { uz: "CAMU xalqaro universiteti", ru: "Международный университет CAMU", en: "CAMU International University" },
     },
   ],
 
   /* ------------------------------------------------------------------ */
   research: {
+    /* Doctoral (DSc) dissertation, in progress */
+    doctoral: {
+      topic: {
+        uz: "Pastki jag‘ o‘smalarini diagnostika qilish va davolashda epidemiologik va molekulyar-genetik xususiyatlarni o‘rganishga asoslangan multidisiplinar yondashuv",
+        ru: "Мультидисциплинарный подход к диагностике и лечению опухолей нижней челюсти, основанный на изучении эпидемиологических и молекулярно-генетических особенностей",
+        en: "A multidisciplinary approach to the diagnosis and treatment of mandibular tumours based on the study of epidemiological and molecular-genetic features",
+      },
+      degree: { uz: "Tibbiyot fanlari doktori (DSc) dissertatsiyasi", ru: "Докторская диссертация (DSc) по медицинским наукам", en: "Doctor of Medical Sciences (DSc) dissertation" },
+    },
     topic: {
       uz: "Flegmonalar bilan asoratlangan o‘tkir odontogen osteomiyelitlarda tashxis va davolash chora-tadbirlarini optimallashtirish",
       ru: "Оптимизация лечебно-диагностических мероприятий при острых одонтогенных остеомиелитах, осложнённых флегмонами",
