@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Vizitka — Baxodir Juraev</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <!--
+    Business card, 90 × 50 mm, two sides. Text comes from ../js/content.js.
+    Language: ?lang=uz | ru | en (buttons on screen). Print → "Save as PDF":
+    page 1 = front, page 2 = back, no margins, background graphics on.
+    The QR code below points to https://joraev-bohodir.vercel.app/
+  -->
+  <style>
+    :root { --navy: #0B1B3A; --gold: #C9A24B; --gold-2: #E2C57E; --gold-ink: #8A6A22; --paper: #F7F5EF; --muted: #4A5570; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #E6E8EE; }
+    body { font-family: Inter, system-ui, sans-serif; color: var(--navy); min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; gap: 28px; padding: 32px 16px 48px;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+    /* ---------- screen toolbar ---------- */
+    .bar { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; font-family: Manrope, sans-serif; }
+    .bar button, .bar a { font: 700 13px/1 Manrope, sans-serif; border: 1px solid rgba(11,27,58,.18); background: #fff;
+      color: var(--navy); padding: 10px 14px; border-radius: 999px; cursor: pointer; text-decoration: none; }
+    .bar button[aria-pressed="true"] { background: var(--navy); color: var(--gold-2); border-color: var(--navy); }
+    .bar .print { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+    .sides { display: flex; flex-wrap: wrap; gap: 28px; justify-content: center; }
+    .side-wrap { zoom: 1.9; }
+    @media (max-width: 760px) { .side-wrap { zoom: 1.05; } }
+
+    /* ---------- the card (all sizes in mm) ---------- */
+    .card { width: 90mm; height: 50mm; position: relative; overflow: hidden; border-radius: 1.2mm;
+      box-shadow: 0 .4mm 1mm rgba(11,27,58,.12), 0 4mm 9mm -4mm rgba(11,27,58,.35); }
+
+    /* front */
+    .front { background: var(--paper); padding: 5mm 5.5mm 4.4mm 7.5mm; display: flex; flex-direction: column; }
+    .front::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2.2mm; background: var(--navy); }
+    .front::after { content: ""; position: absolute; left: 2.2mm; top: 0; bottom: 0; width: .35mm; background: var(--gold); }
+    .mono { position: absolute; right: 5.5mm; top: 4.6mm; width: 8mm; height: 8mm; }
+    .name { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; line-height: 1.02; letter-spacing: -.01em; }
+    .name .last { display: block; font-size: 6.1mm; }
+    .name .first { display: block; font-size: 3.5mm; font-weight: 500; margin-top: .6mm; }
+    .title { margin-top: 2mm; font: 700 2.15mm/1.25 Manrope, sans-serif; letter-spacing: .05em; text-transform: uppercase; color: var(--gold-ink); max-width: 72mm; }
+    .pos { margin-top: 1.1mm; font-size: 2.15mm; line-height: 1.32; color: var(--muted); max-width: 74mm; }
+    .rule { margin-top: auto; height: .2mm; background: rgba(11,27,58,.16); margin-bottom: 2.2mm; }
+    .contacts { display: grid; grid-template-columns: auto auto; gap: 1.3mm 4mm; font-size: 2.3mm; font-weight: 500; }
+    .contacts li { list-style: none; display: flex; align-items: center; gap: 1.3mm; white-space: nowrap; }
+    .contacts svg { width: 2.8mm; height: 2.8mm; flex: none; fill: none; stroke: var(--gold-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* back */
+    .back { background: var(--navy); color: #fff; display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 5mm 5.5mm 5mm 7mm; }
+    .back::before { content: ""; position: absolute; inset: 2.2mm; border: .2mm solid rgba(201,162,75,.45); border-radius: .6mm; pointer-events: none; }
+    .back .big-mono { font: 800 13mm/1 Manrope, sans-serif; letter-spacing: -.06em; color: var(--gold); }
+    .back .short { margin-top: 2.4mm; font: 600 3.4mm/1.1 "Source Serif 4", Georgia, serif; }
+    .back .spec { margin-top: 1mm; font: 700 1.9mm/1.3 Manrope, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--gold-2); max-width: 40mm; }
+    .back .url { margin-top: 3mm; font: 600 2.1mm/1 Inter, sans-serif; color: rgba(255,255,255,.78); letter-spacing: .01em; }
+    .qr-box { text-align: center; }
+    .qr-tile { background: #fff; padding: 2.2mm; border-radius: 1mm; width: 30mm; height: 30mm; }
+    .qr { display: block; width: 100%; height: 100%; fill: var(--navy); }
+    .qr-cap { margin-top: 1.5mm; font: 700 1.75mm/1 Manrope, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-2); }
+
+    /* ---------- print: one side per page, exact size ---------- */
+    @page { size: 90mm 50mm; margin: 0; }
+    @media print {
+      html, body { background: none; }
+      body { display: block; padding: 0; min-height: 0; }
+      .bar, .hint { display: none !important; }
+      .sides { display: block; }
+      .side-wrap { zoom: 1; }
+      .card { border-radius: 0; box-shadow: none; break-after: page; }
+    }
+    .hint { font-size: 13px; color: var(--muted); text-align: center; max-width: 560px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="bar" role="toolbar">
+    <button type="button" data-lang="uz">O‘zbekcha</button>
+    <button type="button" data-lang="ru">Русский</button>
+    <button type="button" data-lang="en">English</button>
+    <button type="button" class="print" onclick="print()" data-t="print"></button>
+  </div>
+
+  <div class="sides">
+    <!-- FRONT -->
+    <div class="side-wrap">
+      <section class="card front" aria-label="Front">
+        <svg class="mono" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="31" fill="#0B1B3A"/>
+          <circle cx="32" cy="32" r="28" fill="none" stroke="#C9A24B" stroke-width="1.5" opacity=".6"/>
+          <text x="32" y="41" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-size="25" font-weight="800" letter-spacing="-1" fill="#C9A24B">BJ</text>
+        </svg>
+        <h1 class="name"><span class="last" id="last"></span><span class="first" id="first"></span></h1>
+        <p class="title" id="title"></p>
+        <p class="pos" id="pos"></p>
+        <div class="rule"></div>
+        <ul class="contacts">
+          <li><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span id="phone"></span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M21.5 4.5 2.8 11.7c-.9.4-.9 1.6.1 1.9l4.6 1.4 1.8 5.6c.3.8 1.3 1 1.9.4l2.6-2.5 4.8 3.5c.7.5 1.7.1 1.9-.8L23 5.6c.2-.9-.7-1.5-1.5-1.1z"/><path d="m7.5 15 9.5-6.5-6.9 8"/></svg><span id="tg"></span></li>
+          <li><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg><span id="ig"></span></li>
+          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.6 3.9 5.8 3.9 9.5s-1.3 6.9-3.9 9.5c-2.6-2.6-3.9-5.8-3.9-9.5S9.4 5.1 12 2.5z"/></svg><span>joraev-bohodir.vercel.app</span></li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- BACK -->
+    <div class="side-wrap">
+      <section class="card back" aria-label="Back">
+        <div>
+          <div class="big-mono">BJ</div>
+          <div class="short" id="short"></div>
+          <div class="spec" id="spec"></div>
+          <div class="url">joraev-bohodir.vercel.app</div>
+        </div>
+        <div class="qr-box">
+          <div class="qr-tile">
+            <svg class="qr" viewBox="0 0 33 33" shape-rendering="crispEdges" role="img" aria-label="QR: https://joraev-bohodir.vercel.app/"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM11 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM29 0h1v1h-1zM30 0h1v1h-1zM31 0h1v1h-1zM32 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM10 1h1v1h-1zM12 1h1v1h-1zM15 1h1v1h-1zM16 1h1v1h-1zM17 1h1v1h-1zM19 1h1v1h-1zM21 1h1v1h-1zM22 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM10 2h1v1h-1zM12 2h1v1h-1zM15 2h1v1h-1zM16 2h1v1h-1zM17 2h1v1h-1zM18 2h1v1h-1zM19 2h1v1h-1zM22 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM19 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM29 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM20 5h1v1h-1zM21 5h1v1h-1zM23 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM8 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM20 7h1v1h-1zM24 7h1v1h-1zM1 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM14 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM31 8h1v1h-1zM2 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM28 9h1v1h-1zM29 9h1v1h-1zM30 9h1v1h-1zM31 9h1v1h-1zM0 10h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM21 10h1v1h-1zM23 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM29 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM5 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM17 11h1v1h-1zM20 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM25 11h1v1h-1zM27 11h1v1h-1zM30 11h1v1h-1zM31 11h1v1h-1zM0 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM11 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM24 12h1v1h-1zM26 12h1v1h-1zM27 12h1v1h-1zM32 12h1v1h-1zM1 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM19 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM27 13h1v1h-1zM30 13h1v1h-1zM0 14h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM14 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM21 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM2 15h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM12 15h1v1h-1zM15 15h1v1h-1zM17 15h1v1h-1zM19 15h1v1h-1zM23 15h1v1h-1zM25 15h1v1h-1zM27 15h1v1h-1zM29 15h1v1h-1zM30 15h1v1h-1zM32 15h1v1h-1zM0 16h1v1h-1zM3 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM24 16h1v1h-1zM25 16h1v1h-1zM26 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM29 16h1v1h-1zM0 17h1v1h-1zM3 17h1v1h-1zM5 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM26 17h1v1h-1zM28 17h1v1h-1zM30 17h1v1h-1zM32 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM11 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM18 18h1v1h-1zM19 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM27 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM32 18h1v1h-1zM0 19h1v1h-1zM1 19h1v1h-1zM2 19h1v1h-1zM3 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM21 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM25 19h1v1h-1zM26 19h1v1h-1zM28 19h1v1h-1zM29 19h1v1h-1zM30 19h1v1h-1zM31 19h1v1h-1zM0 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM13 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM24 20h1v1h-1zM27 20h1v1h-1zM29 20h1v1h-1zM0 21h1v1h-1zM2 21h1v1h-1zM7 21h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM12 21h1v1h-1zM14 21h1v1h-1zM17 21h1v1h-1zM20 21h1v1h-1zM22 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM28 21h1v1h-1zM30 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM9 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM23 22h1v1h-1zM27 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM0 23h1v1h-1zM5 23h1v1h-1zM7 23h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM17 23h1v1h-1zM22 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1zM30 23h1v1h-1zM32 23h1v1h-1zM0 24h1v1h-1zM1 24h1v1h-1zM2 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM16 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM8 25h1v1h-1zM9 25h1v1h-1zM11 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM0 26h1v1h-1zM1 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM11 26h1v1h-1zM13 26h1v1h-1zM16 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM21 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM10 27h1v1h-1zM11 27h1v1h-1zM14 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM30 27h1v1h-1zM0 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM11 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM17 28h1v1h-1zM19 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM31 28h1v1h-1zM0 29h1v1h-1zM2 29h1v1h-1zM3 29h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM12 29h1v1h-1zM13 29h1v1h-1zM14 29h1v1h-1zM15 29h1v1h-1zM20 29h1v1h-1zM21 29h1v1h-1zM25 29h1v1h-1zM27 29h1v1h-1zM30 29h1v1h-1zM32 29h1v1h-1zM0 30h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM9 30h1v1h-1zM10 30h1v1h-1zM14 30h1v1h-1zM17 30h1v1h-1zM20 30h1v1h-1zM25 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM31 30h1v1h-1zM32 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM8 31h1v1h-1zM9 31h1v1h-1zM10 31h1v1h-1zM11 31h1v1h-1zM12 31h1v1h-1zM14 31h1v1h-1zM17 31h1v1h-1zM22 31h1v1h-1zM25 31h1v1h-1zM26 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM29 31h1v1h-1zM30 31h1v1h-1zM31 31h1v1h-1zM32 31h1v1h-1zM0 32h1v1h-1zM1 32h1v1h-1zM2 32h1v1h-1zM3 32h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM11 32h1v1h-1zM14 32h1v1h-1zM18 32h1v1h-1zM24 32h1v1h-1zM25 32h1v1h-1zM27 32h1v1h-1zM28 32h1v1h-1z"/></svg>
+          </div>
+          <div class="qr-cap" id="scan"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <p class="hint" data-t="hint"></p>
+
+  <script src="../js/content.js?v=31"></script>
+  <script>
+    (function () {
+      var S = window.SITE, c = S.contacts;
+      var L = {
+        uz: { print: "Chop etish / PDF", scan: "Skanerlang", spec: "Yuz-jag‘ jarrohi",
+              title: "PhD, dotsent · Oliy toifali shifokor",
+              hint: "Chop etish → «PDF sifatida saqlash»: 1-sahifa — old tomon, 2-sahifa — orqa tomon. Hoshiyalar: yo‘q, fon grafikasi: yoqilgan." },
+        ru: { print: "Печать / PDF", scan: "Сканируйте", spec: "Челюстно-лицевой хирург",
+              title: "PhD, доцент · Врач высшей категории",
+              hint: "Печать → «Сохранить как PDF»: стр. 1 — лицевая сторона, стр. 2 — оборот. Поля: нет, фоновая графика: включена." },
+        en: { print: "Print / PDF", scan: "Scan me", spec: "Oral & Maxillofacial Surgeon",
+              title: "PhD, Associate Professor · Highest-category physician",
+              hint: "Print → “Save as PDF”: page 1 is the front, page 2 the back. Margins: none, background graphics: on." }
+      };
+      var t = function (v, l) { return v && typeof v === "object" ? v[l] || v.en : v; };
+      var $ = function (id) { return document.getElementById(id); };
+
+      function render(l) {
+        var full = t(S.person.name, l).split(" ");           // Surname Given Patronymic
+        document.documentElement.lang = l === "uz" ? "uz-Latn" : l;
+        $("last").textContent = full[0];
+        $("first").textContent = full.slice(1).join(" ");
+        $("title").textContent = L[l].title;
+        $("pos").textContent = t(S.person.position, l);
+        $("phone").textContent = c.phoneDisplay;
+        $("tg").textContent = "@" + c.telegram;
+        $("ig").textContent = "@" + c.instagram;
+        $("short").textContent = t(S.person.shortName, l);
+        $("spec").textContent = L[l].spec;
+        $("scan").textContent = L[l].scan;
+        document.querySelectorAll("[data-t]").forEach(function (e) { e.textContent = L[l][e.dataset.t]; });
+        document.querySelectorAll("[data-lang]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.lang === l); });
+        history.replaceState(null, "", "?lang=" + l);
+      }
+      document.querySelectorAll("[data-lang]").forEach(function (b) { b.onclick = function () { render(b.dataset.lang); }; });
+      var q = new URLSearchParams(location.search).get("lang");
+      render(L[q] ? q : (S.defaultLang || "uz"));
+    })();
+  </script>
+</body>
+</html>
