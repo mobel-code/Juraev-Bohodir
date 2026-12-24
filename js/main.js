@@ -9,6 +9,7 @@
  *   • publications carousel (drag, swipe, arrows, filters)
  *   • cards that lift slightly on hover
  *   • contact cards (phone, Telegram, Facebook, Instagram)
+ *   • contact form that delivers messages to the owner's Telegram
  * ===================================================================== */
 (function () {
   "use strict";
@@ -117,6 +118,7 @@
     renderPubs();
     renderEducation();
     renderContacts();
+    cform.refresh();
     renderPdfButton();
 
     observeReveals();
@@ -858,6 +860,118 @@
       .join("");
   }
 
+
+  /* ---------------- Contact form ----------------
+     Posts to the shared Cloudflare Worker, which forwards the message to the
+     owner's Telegram. Both values are public; the bot token is not on the site. */
+  const FORM = {
+    endpoint: "https://portfolio-sms.jjuraev84.workers.dev/send",
+    sitekey: "0x4AAAAAAHADX-vaGK1ytxrP",
+    portfolio: "bohodir",
+  };
+
+  function initForm() {
+    const f = $("#cform");
+    f.hidden = false;
+    const el = f.elements;
+    const btn = $("button", f);
+    const status = $(".cform__status", f);
+    const box = $("#cformCap");
+    let widget = null, widgetLook = "", token = "", capFailed = false;
+    let last = null; // { key, cls, link } — kept so the message follows a language switch
+
+    const draw = () => {
+      status.className = "cform__status" + (last?.cls ? ` is-${last.cls}` : "");
+      status.textContent = last ? ui("form." + last.key) : "";
+      if (!last?.link) return;
+      const name = SITE.contacts.telegram;
+      const a = Object.assign(document.createElement("a"), { href: `https://t.me/${name}`, target: "_blank", rel: "noopener", textContent: "@" + name });
+      status.append(" ", a);
+    };
+    const say = (key, cls, link) => { last = { key, cls, link }; draw(); };
+
+    /* Captcha: re-created when the theme or language changes */
+    const mount = () => {
+      if (!window.turnstile) return;
+      const theme = root.dataset.theme === "light" ? "light" : "dark";
+      const language = lang === "ru" ? "ru" : "en"; // no Uzbek in Turnstile
+      if (widget != null && widgetLook === theme + language) return;
+      if (widget != null) turnstile.remove(widget);
+      widgetLook = theme + language;
+      token = "";
+      widget = turnstile.render(box, {
+        sitekey: FORM.sitekey, theme, language, size: "flexible",
+        callback: (v) => { token = v; capFailed = false; if (last?.key === "cap") { last = null; draw(); } },
+        "expired-callback": () => { token = ""; },
+        "error-callback": () => { token = ""; capFailed = true; },
+      });
+    };
+    const loadCaptcha = () => {
+      const s = document.createElement("script");
+      s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      s.async = true;
+      s.onload = mount;
+      s.onerror = () => { capFailed = true; };
+      document.head.append(s);
+    };
+    // loaded only when the visitor gets near the form
+    new IntersectionObserver((entries, io) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      loadCaptcha();
+    }, { rootMargin: "800px" }).observe(f);
+    new MutationObserver(() => widget != null && mount()).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+    // the captcha is an iframe with its own pointer: hide the custom cursor over it
+    box.addEventListener("pointerover", () => $(".cursor").classList.remove("is-visible"));
+
+    const bad = (key, ...names) => {
+      names.forEach((n) => el[n].setAttribute("aria-invalid", "true"));
+      el[names[0]].focus();
+      say(key, "err");
+    };
+    f.addEventListener("input", (e) => e.target.removeAttribute("aria-invalid"));
+
+    f.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (btn.disabled) return;
+      [...el].forEach((i) => i.removeAttribute("aria-invalid"));
+      const d = {};
+      ["first", "last", "phone", "telegram", "message", "website"].forEach((k) => (d[k] = el[k].value.trim()));
+      if (!d.first || !d.message) return bad("need", ...["first", "message"].filter((k) => !d[k]));
+      if (!d.phone && !d.telegram) return bad("reach", "phone", "telegram");
+      if (d.phone && (!/^\+?[\d\s().-]+$/.test(d.phone) || !/^\d{7,15}$/.test(d.phone.replace(/\D/g, "")))) return bad("bad", "phone");
+      if (d.telegram && !/^((https?:\/\/)?t\.me\/)?@?\w{4,32}$/i.test(d.telegram)) return bad("bad", "telegram");
+      if (!token) return capFailed ? say("err", "err", true) : say("cap", "err");
+
+      btn.disabled = true;
+      say("sending");
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), 15000);
+      try {
+        const r = await fetch(FORM.endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ...d, portfolio: FORM.portfolio, captcha: token }),
+          signal: ctl.signal,
+        });
+        const j = await r.json().catch(() => ({}));
+        if (j.ok) { say("ok", "ok"); f.reset(); }
+        else if (j.error === "invalid") say("bad", "err");
+        else if (j.error === "captcha") say("cap", "err");
+        else if (j.error === "limit") say("limit", "err", true);
+        else say("err", "err", true);
+      } catch (err) {
+        say("err", "err", true);
+      }
+      clearTimeout(timer);
+      btn.disabled = false;
+      token = ""; // a captcha token works once
+      if (widget != null) turnstile.reset(widget);
+    });
+
+    return { refresh: () => { draw(); if (widget != null) mount(); } };
+  }
+  const cform = initForm();
 
   /* ---------------- Publication details (modal) ---------------- */
   const modal = $("#pubModal");

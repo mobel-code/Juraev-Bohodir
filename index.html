@@ -61,7 +61,7 @@
 
   <link rel="preload" as="image" href="assets/portrait-cutout.webp" type="image/webp">
   <!-- ?v=N: bump after editing CSS/JS so browsers fetch the new files -->
-  <link rel="stylesheet" href="css/styles.css?v=31">
+  <link rel="stylesheet" href="css/styles.css?v=33">
 
   <!-- Apply saved theme before paint (avoids a flash of the wrong theme) -->
   <script>
@@ -333,6 +333,22 @@
         </header>
         <!-- One card per channel; empty values in content.js are hidden -->
         <ul class="contact-cards" id="contactList"></ul>
+
+        <!-- Contact form → owner's Telegram (see "Contact form" in main.js) -->
+        <form class="cform reveal" id="cform" novalidate hidden>
+          <h3 class="cform__title" data-i18n="form.title"></h3>
+          <label><span data-i18n="form.first"></span><input name="first" autocomplete="given-name" maxlength="60" required></label>
+          <label><span data-i18n="form.last"></span><input name="last" autocomplete="family-name" maxlength="60"></label>
+          <label><span data-i18n="form.phone"></span><input name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+998 90 123 45 67"></label>
+          <label><span>Telegram</span><input name="telegram" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="80" placeholder="@username"></label>
+          <label class="cform__wide"><span data-i18n="form.message"></span><textarea name="message" rows="4" maxlength="2000" required></textarea></label>
+          <input class="cform__hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="cform__cap cform__wide" id="cformCap"></div>
+          <div class="cform__row cform__wide">
+            <button class="btn btn--gold" type="submit" data-i18n="form.send"></button>
+            <span class="cform__status" role="status"></span>
+          </div>
+        </form>
       </div>
     </section>
   </main>
@@ -385,7 +401,7 @@
   <!-- Custom cursor: the dot is the pointer, the ring follows it -->
   <div class="cursor" aria-hidden="true"><span class="cursor__ring"></span><span class="cursor__dot"></span></div>
 
-  <script src="js/content.js?v=32"></script>
-  <script src="js/main.js?v=32"></script>
+  <script src="js/content.js?v=33"></script>
+  <script src="js/main.js?v=33"></script>
 </body>
 </html>
